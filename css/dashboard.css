@@ -304,30 +304,48 @@
   min-width: 34px;
 }
 
-.medal-badge {
-  padding: 4px 10px;
-  border-radius: 4px;
-  font-size: 12px;
-  font-weight: 700;
-  border: 1px solid var(--border);
+/* Flat Gold, Silver & Bronze Medal Icons */
+.streak-medal {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  width: 24px;
+  height: 28px;
+  flex-shrink: 0;
 }
 
-.medal-gold {
-  background-color: #FEF3C7;
-  color: #92400E;
-  border-color: #F59E0B;
+.streak-medal-ribbons {
+  display: flex;
+  gap: 2px;
+  height: 8px;
 }
 
-.medal-silver {
-  background-color: #F1F5F9;
-  color: #334155;
-  border-color: #94A3B8;
+.streak-medal-ribbons span {
+  width: 6px;
+  height: 8px;
+  background-color: var(--accent);
+  border: 1px solid var(--primary);
+  border-radius: 1px;
 }
 
-.medal-bronze {
-  background-color: #FFEDD5;
-  color: #9A3412;
-  border-color: #EA580C;
+.streak-medal-coin {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  margin-top: -1px;
+}
+
+.streak-medal.gold .streak-medal-coin {
+  background-color: #FACC15;
+}
+
+.streak-medal.silver .streak-medal-coin {
+  background-color: #E2E8F0;
+}
+
+.streak-medal.bronze .streak-medal-coin {
+  background-color: #D97706;
 }
 
 /* Alert List (Absent 3+ Days / Ending Tomorrow) */
