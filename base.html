@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DemhaFit — Flat UI & Typography Base</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/base.css" />
+  <style>
+    .base-wrap {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .base-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .swatch-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .swatch-box {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .swatch-color {
+      height: 64px;
+      border-bottom: 1px solid var(--border);
+    }
+    .swatch-meta {
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="base-wrap">
+    <div class="base-panel">
+      <h1>DemhaFit Base System</h1>
+      <p>Flat zero-shadow UI with Warm Stone background (#FAF9F6), Deep Forest structure (#143D32), and Burnt Copper accents (#EA580C).</p>
+    </div>
+
+    <div class="base-panel">
+      <h3>60-30-10 Color Tokens</h3>
+      <div class="swatch-row">
+        <div class="swatch-box">
+          <div class="swatch-color" style="background:#FAF9F6;"></div>
+          <div class="swatch-meta"><strong>60% Background</strong><br />#FAF9F6 (Warm Stone)</div>
+        </div>
+        <div class="swatch-box">
+          <div class="swatch-color" style="background:#143D32;"></div>
+          <div class="swatch-meta"><strong>30% Structure</strong><br />#143D32 (Deep Forest)</div>
+        </div>
+        <div class="swatch-box">
+          <div class="swatch-color" style="background:#EA580C;"></div>
+          <div class="swatch-meta"><strong>10% Accent</strong><br />#EA580C (Burnt Copper)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="base-panel">
+      <h3>Buttons & Status Indicators</h3>
+      <div class="btn-row">
+        <button class="btn btn-primary" type="button">Primary Copper</button>
+        <button class="btn btn-forest" type="button">Forest Action</button>
+        <button class="btn btn-outline" type="button">Outline</button>
+        <button class="btn btn-ghost" type="button">Ghost</button>
+        <button class="btn btn-danger" type="button">Danger</button>
+      </div>
+      <div class="btn-row">
+        <span class="badge badge-success"><span class="status-dot dot-active"></span> Active</span>
+        <span class="badge badge-danger"><span class="status-dot dot-inactive"></span> Inactive</span>
+        <span class="badge badge-copper">14d Streak</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

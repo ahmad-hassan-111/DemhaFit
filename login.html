@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DemhaFit — Gym Owner Login & Setup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/login.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="auth-page">
+  <header class="auth-topbar">
+    <a href="index.html" class="auth-brand">Demha<span>Fit</span></a>
+    <a href="index.html" class="btn btn-ghost btn-sm" style="color:#FFFFFF;border-color:rgba(255,255,255,0.28);">
+      ← Back to Home
+    </a>
+  </header>
+
+  <main class="auth-main">
+    <!-- STEP 1: LOGIN / SIGN UP PANEL -->
+    <div id="authCard" class="auth-box">
+      <div class="auth-tabs">
+        <button id="tabLoginBtn" class="auth-tab-btn active" type="button">Log In</button>
+        <button id="tabSignupBtn" class="auth-tab-btn" type="button">Create Account</button>
+      </div>
+
+      <div id="authMessageBox" class="auth-alert"></div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm">
+        <h2 style="font-size:1.65rem;margin-bottom:6px;">Welcome back</h2>
+        <p style="font-size:14px;margin-bottom:18px;">Log in to manage your gym members, attendance streaks, and fees.</p>
+
+        <div class="auth-form-group">
+          <label for="loginEmail">Email Address</label>
+          <input id="loginEmail" type="email" placeholder="owner@yourgym.com" required />
+        </div>
+
+        <div class="auth-form-group">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" placeholder="Enter your password" required />
+        </div>
+
+        <button id="loginSubmitBtn" type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;">
+          Open Gym Dashboard
+        </button>
+      </form>
+
+      <!-- SIGN UP FORM -->
+      <form id="signupForm" style="display:none;">
+        <h2 style="font-size:1.65rem;margin-bottom:6px;">Create your gym account</h2>
+        <p style="font-size:14px;margin-bottom:18px;">Replace paper registers with roll-number attendance, streaks, and fee khata.</p>
+
+        <div class="auth-form-group">
+          <label for="signupEmail">Owner Email Address</label>
+          <input id="signupEmail" type="email" placeholder="owner@yourgym.com" required />
+        </div>
+
+        <div class="auth-form-group">
+          <label for="signupPassword">Create Password (min 6 characters)</label>
+          <input id="signupPassword" type="password" minlength="6" placeholder="Create a strong password" required />
+        </div>
+
+        <button id="signupSubmitBtn" type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;">
+          Continue to Gym Setup →
+        </button>
+      </form>
+    </div>
+
+    <!-- STEP 2: FIRST-TIME GYM SETUP PANEL -->
+    <div id="setupCard" class="auth-box wide" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+        <span class="badge badge-copper">Step 2 of 2 • Gym Setup</span>
+        <button id="setupLogoutBtn" type="button" class="btn btn-ghost btn-sm">Sign Out</button>
+      </div>
+
+      <h2 style="font-size:1.75rem;margin-bottom:6px;">Set up your gym workspace</h2>
+      <p style="font-size:14px;margin-bottom:18px;">
+        Enter your gym details and plan pricing below. You can change any of these later in Settings.
+      </p>
+
+      <div id="setupMessageBox" class="auth-alert"></div>
+
+      <form id="gymSetupForm">
+        <div class="auth-grid-2">
+          <div class="auth-form-group">
+            <label for="setupGymName">Gym Name</label>
+            <input id="setupGymName" type="text" placeholder="e.g. Iron House Fitness" required />
+          </div>
+          <div class="auth-form-group">
+            <label for="setupLocation">Location / Area</label>
+            <input id="setupLocation" type="text" placeholder="e.g. Peoples Colony, Faisalabad" />
+          </div>
+        </div>
+
+        <div class="auth-grid-2">
+          <div class="auth-form-group">
+            <label for="setupTiming">Gym Timing</label>
+            <input id="setupTiming" type="text" value="6:00 AM - 11:00 PM" />
+          </div>
+          <div class="auth-form-group">
+            <label for="setupOpenDays">Open Days</label>
+            <input id="setupOpenDays" type="text" value="Mon - Sat" />
+          </div>
+        </div>
+
+        <div class="auth-grid-2">
+          <div class="auth-form-group">
+            <label for="setupWeeklyOffDay">Weekly Off-Day (Streak Protected)</label>
+            <select id="setupWeeklyOffDay">
+              <option value="0" selected>Sunday</option>
+              <option value="1">Monday</option>
+              <option value="2">Tuesday</option>
+              <option value="3">Wednesday</option>
+              <option value="4">Thursday</option>
+              <option value="5">Friday</option>
+              <option value="6">Saturday</option>
+              <option value="-1">No Weekly Off-Day</option>
+            </select>
+          </div>
+          <div class="auth-form-group">
+            <label for="setupCurrency">Currency</label>
+            <select id="setupCurrency">
+              <option value="PKR" selected>PKR</option>
+              <option value="USD">USD</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="auth-grid-2">
+          <div class="auth-form-group">
+            <label for="setupWeeklyFee">Weekly Fee (7 Days)</label>
+            <input id="setupWeeklyFee" type="number" min="0" step="1" value="1000" required />
+          </div>
+          <div class="auth-form-group">
+            <label for="setupMonthlyFee">Monthly Fee (30 Days)</label>
+            <input id="setupMonthlyFee" type="number" min="0" step="1" value="3000" required />
+          </div>
+        </div>
+
+        <div class="auth-form-group">
+          <label for="setupYearlyFee">Yearly Fee (365 Days)</label>
+          <input id="setupYearlyFee" type="number" min="0" step="1" value="30000" required />
+        </div>
+
+        <button id="setupSubmitBtn" type="submit" class="btn btn-primary" style="width:100%;margin-top:6px;">
+          Launch My Gym Dashboard →
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DemhaFit — Gym Owner Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="dash-shell">
+    <!-- Desktop Left Slide Menu Bar -->
+    <aside id="sidebar" class="sidebar">
+      <div>
+        <div class="sidebar-top">
+          <div class="brand-mark">
+            <a href="index.html" class="brand-title">Demha<span>Fit</span></a>
+          </div>
+          <div id="sidebarGymName" class="gym-subtitle">Loading gym...</div>
+          <div id="sidebarGymMeta" style="font-size:12px;color:#B7CBC2;margin-top:3px;"></div>
+        </div>
+
+        <nav class="nav-list" aria-label="Dashboard Sections">
+          <button class="nav-item active" data-section="members" type="button">
+            <span>Members</span>
+            <span id="countMembers" class="nav-count">0</span>
+          </button>
+          <button class="nav-item" data-section="streaks" type="button">
+            <span>Streak Leaderboard</span>
+            <span id="countStreaks" class="nav-count">0</span>
+          </button>
+          <button class="nav-item" data-section="absent3" type="button">
+            <span>Not Come 3+ Days</span>
+            <span id="countAbsent3" class="nav-count">0</span>
+          </button>
+          <button class="nav-item" data-section="endingTomorrow" type="button">
+            <span>Ending Tomorrow</span>
+            <span id="countEndingTomorrow" class="nav-count">0</span>
+          </button>
+          <button class="nav-item" data-section="settings" type="button">
+            <span>Settings</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="btn btn-primary btn-sm" type="button">
+          Log Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="toggleSidebarBtn" class="btn btn-outline btn-sm" type="button">
+            ☰ Menu
+          </button>
+          <div>
+            <strong id="topbarSectionTitle" class="font-headline" style="font-size:18px;color:var(--primary);">Members</strong>
+            <div id="topbarDateStatus" class="topbar-meta"></div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button id="quickCloseTodayBtn" class="btn btn-outline btn-sm" type="button">
+            Gym Closed Today
+          </button>
+          <button id="openAddMemberBtn" class="btn btn-primary btn-sm" type="button">
+            + Add Member
+          </button>
+        </div>
+      </header>
+
+      <main class="page-container">
+        <!-- 1. MEMBERS SECTION -->
+        <section id="section-members" class="section-view active">
+          <div class="section-header">
+            <div>
+              <h2>Members</h2>
+              <p style="margin:0;">Search by roll number or member name. Mark daily attendance and open full details.</p>
+            </div>
+            <button id="addMemberHeaderBtn" class="btn btn-primary" type="button">+ Add Member</button>
+          </div>
+
+          <div class="toolbar-row">
+            <div class="search-box">
+              <input
+                id="memberSearchInput"
+                type="text"
+                placeholder="Search by roll number or name (e.g. 1 or Ahmed)..."
+                autocomplete="off"
+              />
+            </div>
+            <div id="membersSummaryPill" class="badge">0 Members</div>
+          </div>
+
+          <div id="membersGrid" class="members-grid"></div>
+        </section>
+
+        <!-- 2. STREAK LEADERBOARD SECTION -->
+        <section id="section-streaks" class="section-view">
+          <div class="section-header">
+            <div>
+              <h2>Streak Leaderboard</h2>
+              <p style="margin:0;">Top streaks earn Gold (1st), Silver (2nd), and Bronze (3rd) medals. Streaks stay safe on gym off-days.</p>
+            </div>
+          </div>
+          <div id="streakLeaderboardList" class="leaderboard-list"></div>
+        </section>
+
+        <!-- 3. NOT COME FOR 3 DAYS STRAIGHT SECTION -->
+        <section id="section-absent3" class="section-view">
+          <div class="section-header">
+            <div>
+              <h2>Not Come For 3+ Days</h2>
+              <p style="margin:0;">Members who missed 3 or more open gym days. Send a quick WhatsApp check-in.</p>
+            </div>
+          </div>
+          <div id="absent3List" class="alert-list"></div>
+        </section>
+
+        <!-- 4. MEMBERSHIP ENDING TOMORROW SECTION -->
+        <section id="section-endingTomorrow" class="section-view">
+          <div class="section-header">
+            <div>
+              <h2>Membership Ending Tomorrow</h2>
+              <p style="margin:0;">Members with 1 day left on their plan. Send a renewal reminder on WhatsApp.</p>
+            </div>
+          </div>
+          <div id="endingTomorrowList" class="alert-list"></div>
+        </section>
+
+        <!-- 5. SETTINGS SECTION -->
+        <section id="section-settings" class="section-view">
+          <div class="section-header">
+            <div>
+              <h2>Gym Settings &amp; Off-Days</h2>
+              <p style="margin:0;">Manage gym profile, timings, days, plan pricing, and closed dates so streaks are protected.</p>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <!-- Gym Info, Timings, Days & Pricing -->
+            <div class="panel-card">
+              <h3>Gym Profile &amp; Plan Pricing</h3>
+              <form id="gymSettingsForm">
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="setGymName">Gym Name</label>
+                    <input id="setGymName" type="text" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setLocation">Location</label>
+                    <input id="setLocation" type="text" placeholder="e.g. D-Ground, Faisalabad" />
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="setTiming">Gym Timing</label>
+                    <input id="setTiming" type="text" placeholder="e.g. 6:00 AM - 11:00 PM" />
+                  </div>
+                  <div class="form-group">
+                    <label for="setOpenDays">Gym Days</label>
+                    <input id="setOpenDays" type="text" placeholder="e.g. Mon - Sat" />
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="setWeeklyOffDay">Weekly Off-Day (Streak Safe)</label>
+                    <select id="setWeeklyOffDay">
+                      <option value="0">Sunday</option>
+                      <option value="1">Monday</option>
+                      <option value="2">Tuesday</option>
+                      <option value="3">Wednesday</option>
+                      <option value="4">Thursday</option>
+                      <option value="5">Friday</option>
+                      <option value="6">Saturday</option>
+                      <option value="-1">No Weekly Off-Day (Open 7 Days)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="setCurrency">Currency</label>
+                    <select id="setCurrency">
+                      <option value="PKR">PKR</option>
+                      <option value="USD">USD</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="setWeeklyFee">Weekly Plan Price</label>
+                    <input id="setWeeklyFee" type="number" min="0" step="1" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="setMonthlyFee">Monthly Plan Price</label>
+                    <input id="setMonthlyFee" type="number" min="0" step="1" required />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="setYearlyFee">Yearly Plan Price</label>
+                  <input id="setYearlyFee" type="number" min="0" step="1" required />
+                </div>
+
+                <button type="submit" class="btn btn-primary">Save Settings</button>
+              </form>
+            </div>
+
+            <!-- Gym Closed Today / Specific Date Off (Streak Protection) -->
+            <div class="panel-card">
+              <h3>Closed Days &amp; Streak Protection</h3>
+              <p style="font-size:13.5px;">
+                Mark the gym closed today (sick day, emergency) or pick any date (e.g. <strong>14 August</strong>, <strong>Eid</strong>, <strong>12 Dec 2026</strong>). Members' streaks will not break on closed dates.
+              </p>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+                <button id="settingsCloseTodayBtn" class="btn btn-forest btn-sm" type="button">
+                  Mark Today Closed
+                </button>
+              </div>
+
+              <form id="addClosedDateForm" style="margin-bottom:18px;">
+                <div class="form-grid-2">
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label for="closedDateInput">Select Date</label>
+                    <input id="closedDateInput" type="date" required />
+                  </div>
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label for="closedReasonInput">Reason (Optional)</label>
+                    <input id="closedReasonInput" type="text" placeholder="e.g. Eid / 14 Aug / Owner Off" />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm" style="margin-top:10px;">
+                  Add Closed Date
+                </button>
+              </form>
+
+              <label>Scheduled / Recorded Closed Dates</label>
+              <div id="closedDatesList" class="alert-list"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ADD MEMBER MODAL -->
+  <div id="addMemberModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Add New Member</h3>
+        <button id="closeAddMemberModalBtn" class="btn btn-ghost btn-sm" type="button">✕</button>
+      </div>
+
+      <form id="addMemberForm">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="newRollNumber">Roll Number (Permanent Slot)</label>
+            <input id="newRollNumber" type="number" min="1" step="1" required />
+            <small id="rollHintText" style="color:var(--text-muted);font-size:12px;"></small>
+          </div>
+          <div class="form-group">
+            <label for="newMemberName">Full Name</label>
+            <input id="newMemberName" type="text" placeholder="e.g. Usman Tariq" required />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="newMemberAge">Age</label>
+            <input id="newMemberAge" type="number" min="5" max="110" placeholder="e.g. 22" required />
+          </div>
+          <div class="form-group">
+            <label for="newMemberWhatsapp">WhatsApp Number</label>
+            <input id="newMemberWhatsapp" type="text" placeholder="e.g. 03001234567" required />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="newMemberPlan">Membership Plan</label>
+            <select id="newMemberPlan">
+              <option value="Weekly">Weekly (7 Days)</option>
+              <option value="Monthly" selected>Monthly (30 Days)</option>
+              <option value="Yearly">Yearly (365 Days)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="newMemberActualPrice">Actual Plan Price</label>
+            <input id="newMemberActualPrice" type="number" min="0" step="1" required />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="newMemberPaidNow">Amount Paid Now</label>
+            <input id="newMemberPaidNow" type="number" min="0" step="1" required />
+          </div>
+          <div class="form-group">
+            <label>Pending Fee (Auto-Calculated)</label>
+            <div id="newMemberPendingPreview" class="badge badge-copper" style="padding:10px 12px;width:100%;justify-content:flex-start;">
+              PKR 0
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="newMemberNote">Short Note (Max 200 characters)</label>
+          <textarea id="newMemberNote" maxlength="200" rows="2" placeholder="Optional note..."></textarea>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" id="cancelAddMemberBtn" class="btn btn-ghost">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Member</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ALL DETAILS MODAL -->
+  <div id="detailsModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box" style="max-width:720px;">
+      <div class="modal-header">
+        <div>
+          <span id="detailRollBadge" class="roll-tag" style="margin-bottom:4px;">Roll #1</span>
+          <h3 id="detailMemberName" style="margin:0;">Member Name</h3>
+        </div>
+        <button id="closeDetailsModalBtn" class="btn btn-ghost btn-sm" type="button">✕</button>
+      </div>
+
+      <div id="detailSummaryGrid" class="detail-summary-grid"></div>
+
+      <!-- Plan Upgrade / Renewal & Khata Settlement -->
+      <div class="plan-upgrade-box">
+        <h4 style="margin-bottom:10px;">Renew / Upgrade Plan &amp; Fee Khata</h4>
+        <div class="plan-btn-group">
+          <button type="button" class="btn btn-outline btn-sm plan-select-btn" data-plan="Weekly">Upgrade to Weekly</button>
+          <button type="button" class="btn btn-outline btn-sm plan-select-btn" data-plan="Monthly">Upgrade to Monthly</button>
+          <button type="button" class="btn btn-outline btn-sm plan-select-btn" data-plan="Yearly">Upgrade to Yearly</button>
+        </div>
+
+        <div id="khataMathBox" class="khata-math-box"></div>
+
+        <div class="form-grid-2" style="align-items:end;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="khataPaidAmountInput">Amount Member Paid Now</label>
+            <input id="khataPaidAmountInput" type="number" min="0" step="1" />
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="fullFeeReceivedBtn" class="btn btn-forest btn-sm">
+              Full Fee Received
+            </button>
+            <button type="button" id="applyKhataPaymentBtn" class="btn btn-primary btn-sm">
+              Save Payment
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Member Note (Max 200 Chars) -->
+      <div class="panel-card" style="margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <label for="detailNoteTextarea" style="margin:0;">Member Note (Max 200 characters)</label>
+          <span id="detailNoteCounter" style="font-size:12px;color:var(--text-muted);">0 / 200</span>
+        </div>
+        <textarea id="detailNoteTextarea" maxlength="200" rows="2" placeholder="Write a short note for this member..."></textarea>
+        <div style="margin-top:10px;display:flex;justify-content:flex-end;">
+          <button type="button" id="saveMemberNoteBtn" class="btn btn-outline btn-sm">Save Note</button>
+        </div>
+      </div>
+
+      <!-- Bottom Actions: Remove Member -->
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--border);gap:10px;flex-wrap:wrap;">
+        <button type="button" id="removeMemberBtn" class="btn btn-danger btn-sm">
+          Remove Member
+        </button>
+        <button type="button" id="doneDetailsModalBtn" class="btn btn-ghost btn-sm">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/streaks.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

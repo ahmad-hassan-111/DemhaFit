@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DemhaFit — Gym Attendance, Streaks & Fee Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/index.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <!-- NAVIGATION BAR -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="#home" class="site-brand">Demha<span>Fit</span></a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#home">Home</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a id="navAuthBtn" href="login.html" class="btn btn-primary btn-sm">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOME / HERO SECTION -->
+  <section id="home" class="hero-section">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">DEMHAFIT GYM PLATFORM</span>
+        <h1>Manage everything from one dashboard without pen papers</h1>
+        <p>
+          Track member roll numbers, daily check-ins, workout streaks with off-day protection, carry-over fee khata, 3-day absentees, and renewals ending tomorrow—all from one clean dashboard.
+        </p>
+        <div class="hero-cta-row">
+          <a href="login.html?mode=signup" class="btn btn-primary">Start Free</a>
+          <a href="#how-it-works" class="btn btn-outline">How it works</a>
+        </div>
+      </div>
+
+      <!-- Flat Desk + Monitor Showing DemhaFit Dashboard + Dustbin with Half GYM REGISTER -->
+      <div class="hero-scene-wrap">
+        <svg class="hero-scene-svg" viewBox="0 0 560 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Brown desk with monitor displaying DemhaFit dashboard and a dustbin underneath holding a half-sticking GYM REGISTER">
+          <!-- Monitor Stand -->
+          <rect x="262" y="182" width="36" height="36" fill="#C7C2B8" stroke="#143D32" stroke-width="2" />
+          <rect x="234" y="214" width="92" height="10" rx="2" fill="#143D32" />
+
+          <!-- Monitor Outer Frame -->
+          <rect x="118" y="24" width="324" height="160" rx="6" fill="#143D32" stroke="#143D32" stroke-width="2" />
+          <!-- Monitor Screen -->
+          <rect x="128" y="34" width="304" height="138" rx="3" fill="#FAF9F6" />
+
+          <!-- Mini DemhaFit Dashboard Inside Monitor -->
+          <rect x="128" y="34" width="76" height="138" fill="#143D32" />
+          <text x="138" y="54" fill="#FFFFFF" font-family="Outfit, sans-serif" font-size="13" font-weight="800">Demha<tspan fill="#EA580C">Fit</tspan></text>
+          <rect x="136" y="66" width="60" height="16" rx="3" fill="#EA580C" />
+          <text x="142" y="77" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700">Members</text>
+          <text x="142" y="96" fill="#E7EFEA" font-family="Space Grotesk, sans-serif" font-size="9">Streaks</text>
+          <text x="142" y="112" fill="#E7EFEA" font-family="Space Grotesk, sans-serif" font-size="9">Absent 3d+</text>
+          <text x="142" y="128" fill="#E7EFEA" font-family="Space Grotesk, sans-serif" font-size="9">Ending Tmrw</text>
+          <text x="142" y="144" fill="#E7EFEA" font-family="Space Grotesk, sans-serif" font-size="9">Settings</text>
+
+          <!-- Dashboard Right Area Inside Monitor -->
+          <rect x="214" y="44" width="208" height="24" rx="3" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.5" />
+          <text x="222" y="60" fill="#143D32" font-family="Outfit, sans-serif" font-size="11" font-weight="700">Gym Dashboard • Active &amp; Streaks</text>
+
+          <rect x="214" y="76" width="99" height="42" rx="3" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.5" />
+          <text x="222" y="92" fill="#143D32" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700">Roll #1 • Ahmed</text>
+          <text x="222" y="107" fill="#EA580C" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700">30d Streak • Active</text>
+
+          <rect x="323" y="76" width="99" height="42" rx="3" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.5" />
+          <text x="331" y="92" fill="#143D32" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700">Roll #2 • Waseem</text>
+          <text x="331" y="107" fill="#15803D" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700">27d Streak • Paid</text>
+
+          <rect x="214" y="126" width="208" height="36" rx="3" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.5" />
+          <text x="222" y="142" fill="#57534E" font-family="Plus Jakarta Sans, sans-serif" font-size="9">No lost registers, no manual khata errors.</text>
+          <rect x="364" y="135" width="48" height="18" rx="3" fill="#EA580C" />
+          <text x="373" y="147" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700">Present</text>
+
+          <!-- Brown Desk Top -->
+          <rect x="36" y="224" width="488" height="22" rx="3" fill="#7C4A2D" stroke="#143D32" stroke-width="2" />
+          <!-- Brown Desk Legs -->
+          <rect x="64" y="246" width="24" height="124" fill="#63381F" stroke="#143D32" stroke-width="2" />
+          <rect x="472" y="246" width="24" height="124" fill="#63381F" stroke="#143D32" stroke-width="2" />
+
+          <!-- Dustbin Under Desk (Left-Center) -->
+          <polygon points="154,282 246,282 234,370 166,370" fill="#E5E0D8" stroke="#143D32" stroke-width="2" />
+          <rect x="148" y="274" width="104" height="10" rx="2" fill="#D6D3CD" stroke="#143D32" stroke-width="2" />
+
+          <!-- Half-Sticking GYM REGISTER Inside Dustbin -->
+          <g transform="rotate(-10 200 280)">
+            <rect x="172" y="236" width="56" height="62" rx="2" fill="#991B1B" stroke="#143D32" stroke-width="2" />
+            <rect x="172" y="236" width="8" height="62" fill="#7F1D1D" stroke="#143D32" stroke-width="2" />
+            <text x="203" y="256" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="8" font-weight="700">GYM</text>
+            <text x="203" y="267" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="8" font-weight="700">REGISTER</text>
+          </g>
+
+          <!-- Floor Line -->
+          <line x1="20" y1="370" x2="540" y2="370" stroke="#143D32" stroke-width="2" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS SECTION -->
+  <section id="how-it-works" class="page-section tinted">
+    <div class="section-inner">
+      <div class="section-heading-block">
+        <h2>How it works</h2>
+        <p>Get your gym set up in minutes and run daily check-ins, streaks, and fee renewals without paper registers.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-box">
+          <div class="step-num">1</div>
+          <h3>Create your gym account</h3>
+          <p>Sign up, set your gym name, timing, open days, weekly off-day, and Weekly, Monthly, and Yearly fee rates.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">2</div>
+          <h3>Add members with roll numbers</h3>
+          <p>Assign permanent roll numbers so members tell their roll number at the desk and you mark them Present in one click.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">3</div>
+          <h3>Track streaks, absentees &amp; fees</h3>
+          <p>View top streak medals, send WhatsApp reminders to 3+ day absentees or renewals ending tomorrow, and settle khata balances.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS SECTION -->
+  <section id="benefits" class="page-section">
+    <div class="section-inner">
+      <div class="section-heading-block">
+        <h2>Benefits</h2>
+        <p>Built specifically for how real gyms operate every day.</p>
+      </div>
+
+      <div class="benefits-grid">
+        <div class="benefit-box">
+          <span class="benefit-tag">PERMANENT ROLL NUMBERS</span>
+          <h3>Fixed member slots</h3>
+          <p>When Roll #1 leaves, Roll #2 stays Roll #2—and you can add a new member straight into Roll #1.</p>
+        </div>
+        <div class="benefit-box">
+          <span class="benefit-tag">STREAK PROTECTION</span>
+          <h3>Off-days never break streaks</h3>
+          <p>Weekly off-days, 14 August, Eid, or a day the gym is closed today protect every member's streak automatically.</p>
+        </div>
+        <div class="benefit-box">
+          <span class="benefit-tag">CARRY-OVER KHATA</span>
+          <h3>Full or partial fee tracking</h3>
+          <p>Previous pending balances add cleanly onto Weekly, Monthly, or Yearly upgrades, with full or partial payment recording.</p>
+        </div>
+        <div class="benefit-box">
+          <span class="benefit-tag">WHATSAPP FOLLOW-UPS</span>
+          <h3>3+ days absent &amp; ending tomorrow</h3>
+          <p>Spot members who haven't come for 3+ days or whose plan ends tomorrow and message them on WhatsApp in one tap.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section id="faq" class="page-section tinted">
+    <div class="section-inner">
+      <div class="section-heading-block">
+        <h2>Frequently asked questions</h2>
+        <p>Quick answers about how DemhaFit handles attendance, streaks, roll numbers, and fees.</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button type="button" class="faq-question">
+            <span>What happens to roll numbers when a member is removed?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            Other members keep their exact roll numbers so members never get confused, and the removed roll number opens up so you can assign it to a new member.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>How does streak protection work when the gym is closed?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            You can set a weekly off-day in Settings, click "Gym Closed Today" if you are sick or closed unexpectedly, or pick any specific date (such as 14 August or Eid) so streaks are not broken.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>How does pending fee calculation work on plan renewal or upgrade?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            In All Details, choosing Weekly, Monthly, or Yearly adds any previous pending balance to the selected plan price. You can record full payment to clear the khata or enter a partial amount to keep the remaining balance pending.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>Which plans are supported?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            DemhaFit supports three membership plans—Weekly, Monthly, and Yearly—with prices you can customize anytime in Settings.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="page-section">
+    <div class="section-inner">
+      <div class="section-heading-block">
+        <h2>Contact</h2>
+        <p>Have a question about setting up DemhaFit for your gym? Send a message below.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Get in touch</h3>
+          <p>Reach out for gym onboarding help, feature feedback, or account support.</p>
+          <div class="contact-row">
+            <strong>Platform:</strong> DemhaFit
+          </div>
+          <div class="contact-row" style="margin-bottom:0;">
+            <strong>Plans Supported:</strong> Weekly, Monthly &amp; Yearly Gym Management
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="contactName">Your Name</label>
+              <input id="contactName" type="text" placeholder="Enter your name" required />
+            </div>
+            <div class="form-group">
+              <label for="contactPhone">Phone / WhatsApp</label>
+              <input id="contactPhone" type="text" placeholder="e.g. 03001234567" required />
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" rows="3" placeholder="How can we help your gym?" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="site-brand" style="font-size:20px;">Demha<span>Fit</span></div>
+        <div style="font-size:13px;color:#C7D6CF;margin-top:4px;">
+          Gym attendance, streaks &amp; fee management without pen papers.
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a href="login.html">Login</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>
