@@ -719,6 +719,27 @@ async function handleRemoveMember() {
 // =========================================================
 // 2. STREAK LEADERBOARD (GOLD #1, SILVER #2, BRONZE #3, NONE #4+)
 // =========================================================
+function getMedalBadgeHtml(rank) {
+  const medals = {
+    1: { cls: "gold", title: "1st Place Gold Medal" },
+    2: { cls: "silver", title: "2nd Place Silver Medal" },
+    3: { cls: "bronze", title: "3rd Place Bronze Medal" }
+  };
+
+  const info = medals[rank];
+  if (!info) return "";
+
+  return `
+    <span class="streak-medal ${info.cls}" title="${info.title}" aria-label="${info.title}">
+      <span class="streak-medal-ribbons">
+        <span></span>
+        <span></span>
+      </span>
+      <span class="streak-medal-coin"></span>
+    </span>
+  `;
+}
+
 function renderStreakLeaderboard() {
   const container = document.getElementById("streakLeaderboardList");
   if (isLoadingSectionData) {
@@ -742,14 +763,7 @@ function renderStreakLeaderboard() {
   container.innerHTML = ranked
     .map((m, idx) => {
       const rank = idx + 1;
-      let medalHtml = "";
-      if (rank === 1) {
-        medalHtml = `<span class="medal-badge medal-gold">Gold Medal</span>`;
-      } else if (rank === 2) {
-        medalHtml = `<span class="medal-badge medal-silver">Silver Medal</span>`;
-      } else if (rank === 3) {
-        medalHtml = `<span class="medal-badge medal-bronze">Bronze Medal</span>`;
-      }
+      const medalHtml = rank <= 3 ? getMedalBadgeHtml(rank) : "";
 
       return `
         <div class="leader-row">
@@ -1113,7 +1127,6 @@ function bindDashboardEvents() {
     window.location.href = "login.html";
   });
 
-  // Automatically refresh when the calendar day rolls over past midnight (12:00 AM)
   let lastKnownDate = toLocalDateStr(new Date());
   setInterval(() => {
     if (!currentGym) return;
