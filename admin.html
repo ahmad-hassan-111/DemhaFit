@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DemhaFit Admin — Contact Messages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/base.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    .admin-topbar {
+      background-color: var(--primary);
+      border-bottom: 1px solid var(--primary-hover);
+      padding: 14px 20px;
+    }
+
+    .admin-topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .admin-brand {
+      font-family: var(--font-headline);
+      font-size: 22px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+    }
+
+    .admin-brand span {
+      color: var(--accent);
+    }
+
+    .admin-inbox-pill {
+      margin-left: 8px;
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .admin-refresh-btn {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+    }
+
+    .admin-refresh-btn:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .admin-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .admin-login-box {
+      max-width: 440px;
+      margin: 24px auto;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 26px;
+    }
+
+    .admin-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .messages-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .message-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px;
+    }
+
+    .message-card.unread {
+      border-left: 4px solid var(--accent);
+    }
+
+    .message-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .message-meta {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .message-body {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-main);
+      white-space: pre-wrap;
+      margin: 0;
+    }
+
+    .message-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="admin-topbar">
+    <div class="admin-topbar-inner">
+      <div class="flex items-center">
+        <a href="index.html" class="admin-brand">Demha<span>Fit</span></a>
+        <span class="badge admin-inbox-pill">Admin Inbox</span>
+      </div>
+      <div id="adminHeaderActions" class="flex items-center gap-8" style="display:none;">
+        <button id="refreshMessagesBtn" type="button" class="btn btn-sm admin-refresh-btn">
+          Refresh
+        </button>
+        <button id="adminLogoutBtn" type="button" class="btn btn-primary btn-sm">
+          Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <!-- Login Gate -->
+    <div id="adminAuthCard" class="admin-login-box">
+      <h2 style="margin-bottom:6px;">Admin Sign In</h2>
+      <p style="font-size:14px;margin-bottom:18px;">Sign in with your Supabase account to read contact messages.</p>
+
+      <form id="adminLoginForm">
+        <div style="margin-bottom:14px;">
+          <label for="adminEmailInput">Email</label>
+          <input id="adminEmailInput" type="email" placeholder="admin@example.com" required />
+        </div>
+        <div style="margin-bottom:16px;">
+          <label for="adminPasswordInput">Password</label>
+          <input id="adminPasswordInput" type="password" placeholder="Enter password" required />
+        </div>
+        <button id="adminLoginSubmitBtn" type="submit" class="btn btn-primary" style="width:100%;">
+          Sign In
+        </button>
+      </form>
+    </div>
+
+    <!-- Inbox View -->
+    <div id="adminInboxView" style="display:none;">
+      <div class="admin-header-row">
+        <div>
+          <h2 style="margin-bottom:4px;">Contact Messages</h2>
+          <p id="adminSessionInfo" style="margin:0;font-size:13.5px;"></p>
+        </div>
+        <span id="messageCountBadge" class="badge">0 Total • 0 Unread</span>
+      </div>
+
+      <div id="messagesContainer" class="messages-list"></div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
