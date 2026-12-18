@@ -20,7 +20,7 @@
     <div class="nav-inner">
       <a href="#home" class="site-brand">Demha<span>Fit</span></a>
 
-      <nav class="nav-links" aria-label="Main Navigation">
+      <nav id="siteNavLinks" class="nav-links" aria-label="Main Navigation">
         <a href="#home">Home</a>
         <a href="#how-it-works">How it works</a>
         <a href="#benefits">Benefits</a>
@@ -30,6 +30,17 @@
 
       <div class="nav-actions">
         <a id="navAuthBtn" href="login.html" class="btn btn-primary btn-sm">Login</a>
+        <button
+          id="mobileMenuToggleBtn"
+          class="mobile-burger-btn"
+          type="button"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
     </div>
   </header>
@@ -44,67 +55,68 @@
           Track member roll numbers, daily check-ins, workout streaks with off-day protection, carry-over fee khata, 3-day absentees, and renewals ending tomorrow—all from one clean dashboard.
         </p>
         <div class="hero-cta-row">
-          <a href="login.html?mode=signup" class="btn btn-primary">Start Free</a>
           <a href="#how-it-works" class="btn btn-outline">How it works</a>
         </div>
       </div>
 
-      <!-- Flat Desk + Monitor Showing DemhaFit Dashboard + Dustbin with Half GYM REGISTER -->
+      <!-- Flat Desk + Smaller Monitor + Smaller Trash Bin with Register Layered Inside -->
       <div class="hero-scene-wrap">
-        <svg class="hero-scene-svg" viewBox="0 0 560 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Brown desk with monitor displaying DemhaFit dashboard and a dustbin underneath holding a half-sticking GYM REGISTER">
-          <!-- Monitor Stand -->
-          <rect x="262" y="182" width="36" height="36" fill="#C7C2B8" stroke="#143D32" stroke-width="2" />
-          <rect x="234" y="214" width="92" height="10" rx="2" fill="#143D32" />
+        <svg class="hero-scene-svg" viewBox="0 0 560 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Brown desk with monitor displaying DemhaFit dashboard and a smaller trash bin underneath holding a GYM REGISTER inside">
+          <!-- Smaller Monitor Stand -->
+          <rect x="267" y="166" width="26" height="32" fill="#C7C2B8" stroke="#143D32" stroke-width="2" />
+          <rect x="244" y="195" width="72" height="8" rx="2" fill="#143D32" />
 
-          <!-- Monitor Outer Frame -->
-          <rect x="118" y="24" width="324" height="160" rx="6" fill="#143D32" stroke="#143D32" stroke-width="2" />
+          <!-- Smaller Monitor Outer Frame -->
+          <rect x="150" y="36" width="260" height="132" rx="6" fill="#143D32" stroke="#143D32" stroke-width="2" />
           <!-- Monitor Screen -->
-          <rect x="128" y="34" width="304" height="138" rx="3" fill="#FAF9F6" />
+          <rect x="159" y="45" width="242" height="112" rx="3" fill="#FAF9F6" />
 
           <!-- Mini DemhaFit Dashboard Inside Monitor -->
-          <rect x="128" y="34" width="76" height="138" fill="#143D32" />
-          <text x="138" y="54" fill="#FFFFFF" font-family="Outfit, sans-serif" font-size="13" font-weight="800">Demha<tspan fill="#EA580C">Fit</tspan></text>
-          <rect x="136" y="66" width="60" height="16" rx="3" fill="#EA580C" />
-          <text x="142" y="77" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700">Members</text>
-          <text x="142" y="96" fill="#E7EFEA" font-family="Space Grotesk, sans-serif" font-size="9">Streaks</text>
-          <text x="142" y="112" fill="#E7EFEA" font-family="Space Grotesk, sans-serif" font-size="9">Absent 3d+</text>
-          <text x="142" y="128" fill="#E7EFEA" font-family="Space Grotesk, sans-serif" font-size="9">Ending Tmrw</text>
-          <text x="142" y="144" fill="#E7EFEA" font-family="Space Grotesk, sans-serif" font-size="9">Settings</text>
+          <rect x="159" y="45" width="64" height="112" fill="#143D32" />
+          <text x="167" y="62" fill="#FFFFFF" font-family="Outfit, sans-serif" font-size="11" font-weight="800">Demha<tspan fill="#EA580C">Fit</tspan></text>
+          <rect x="166" y="72" width="50" height="14" rx="3" fill="#EA580C" />
+          <text x="171" y="82" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="8" font-weight="700">Members</text>
+          <text x="171" y="98" fill="#E7EFEA" font-family="Space Grotesk, sans-serif" font-size="8">Streaks</text>
+          <text x="171" y="112" fill="#E7EFEA" font-family="Space Grotesk, sans-serif" font-size="8">Absent 3d+</text>
+          <text x="171" y="126" fill="#E7EFEA" font-family="Space Grotesk, sans-serif" font-size="8">Ending Tmrw</text>
+          <text x="171" y="140" fill="#E7EFEA" font-family="Space Grotesk, sans-serif" font-size="8">Settings</text>
 
           <!-- Dashboard Right Area Inside Monitor -->
-          <rect x="214" y="44" width="208" height="24" rx="3" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.5" />
-          <text x="222" y="60" fill="#143D32" font-family="Outfit, sans-serif" font-size="11" font-weight="700">Gym Dashboard • Active &amp; Streaks</text>
+          <rect x="232" y="54" width="160" height="20" rx="3" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.5" />
+          <text x="239" y="67" fill="#143D32" font-family="Outfit, sans-serif" font-size="9.5" font-weight="700">Gym Dashboard • Active &amp; Streaks</text>
 
-          <rect x="214" y="76" width="99" height="42" rx="3" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.5" />
-          <text x="222" y="92" fill="#143D32" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700">Roll #1 • Ahmed</text>
-          <text x="222" y="107" fill="#EA580C" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700">30d Streak • Active</text>
+          <rect x="232" y="81" width="76" height="34" rx="3" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.5" />
+          <text x="238" y="95" fill="#143D32" font-family="Space Grotesk, sans-serif" font-size="8" font-weight="700">Roll #1 • Ahmed</text>
+          <text x="238" y="107" fill="#EA580C" font-family="Space Grotesk, sans-serif" font-size="8" font-weight="700">30d Streak • Active</text>
 
-          <rect x="323" y="76" width="99" height="42" rx="3" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.5" />
-          <text x="331" y="92" fill="#143D32" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700">Roll #2 • Waseem</text>
-          <text x="331" y="107" fill="#15803D" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700">27d Streak • Paid</text>
+          <rect x="316" y="81" width="76" height="34" rx="3" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.5" />
+          <text x="322" y="95" fill="#143D32" font-family="Space Grotesk, sans-serif" font-size="8" font-weight="700">Roll #2 • Waseem</text>
+          <text x="322" y="107" fill="#15803D" font-family="Space Grotesk, sans-serif" font-size="8" font-weight="700">27d Streak • Paid</text>
 
-          <rect x="214" y="126" width="208" height="36" rx="3" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.5" />
-          <text x="222" y="142" fill="#57534E" font-family="Plus Jakarta Sans, sans-serif" font-size="9">No lost registers, no manual khata errors.</text>
-          <rect x="364" y="135" width="48" height="18" rx="3" fill="#EA580C" />
-          <text x="373" y="147" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="700">Present</text>
+          <rect x="232" y="122" width="160" height="28" rx="3" fill="#FFFFFF" stroke="#D6D3CD" stroke-width="1.5" />
+          <text x="238" y="139" fill="#57534E" font-family="Plus Jakarta Sans, sans-serif" font-size="8">No lost registers or paper khata.</text>
+          <rect x="352" y="128" width="34" height="15" rx="3" fill="#EA580C" />
+          <text x="357" y="138" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="7.5" font-weight="700">Present</text>
 
-          <!-- Brown Desk Top -->
-          <rect x="36" y="224" width="488" height="22" rx="3" fill="#7C4A2D" stroke="#143D32" stroke-width="2" />
+          <!-- Clean Brown Desk Top -->
+          <rect x="44" y="203" width="472" height="18" rx="3" fill="#7C4A2D" stroke="#143D32" stroke-width="2" />
+          <rect x="44" y="221" width="472" height="5" fill="#5C341D" stroke="#143D32" stroke-width="1.5" />
+
           <!-- Brown Desk Legs -->
-          <rect x="64" y="246" width="24" height="124" fill="#63381F" stroke="#143D32" stroke-width="2" />
-          <rect x="472" y="246" width="24" height="124" fill="#63381F" stroke="#143D32" stroke-width="2" />
+          <rect x="74" y="226" width="20" height="144" fill="#63381F" stroke="#143D32" stroke-width="2" />
+          <rect x="466" y="226" width="20" height="144" fill="#63381F" stroke="#143D32" stroke-width="2" />
 
-          <!-- Dustbin Under Desk (Left-Center) -->
-          <polygon points="154,282 246,282 234,370 166,370" fill="#E5E0D8" stroke="#143D32" stroke-width="2" />
-          <rect x="148" y="274" width="104" height="10" rx="2" fill="#D6D3CD" stroke="#143D32" stroke-width="2" />
-
-          <!-- Half-Sticking GYM REGISTER Inside Dustbin -->
-          <g transform="rotate(-10 200 280)">
-            <rect x="172" y="236" width="56" height="62" rx="2" fill="#991B1B" stroke="#143D32" stroke-width="2" />
-            <rect x="172" y="236" width="8" height="62" fill="#7F1D1D" stroke="#143D32" stroke-width="2" />
-            <text x="203" y="256" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="8" font-weight="700">GYM</text>
-            <text x="203" y="267" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="8" font-weight="700">REGISTER</text>
+          <!-- Layer 1 (Back): Register Tucked Inside Smaller Trash Bin -->
+          <g transform="rotate(-8 205 285)">
+            <rect x="180" y="256" width="48" height="52" rx="2" fill="#991B1B" stroke="#143D32" stroke-width="2" />
+            <rect x="180" y="256" width="7" height="52" fill="#7F1D1D" stroke="#143D32" stroke-width="2" />
+            <text x="207" y="274" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="7" font-weight="700">GYM</text>
+            <text x="207" y="284" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="7" font-weight="700">REGISTER</text>
           </g>
+
+          <!-- Layer 2 (Front): Smaller Trash Bin Body & Rim -->
+          <polygon points="172,294 242,294 233,370 181,370" fill="#E5E0D8" stroke="#143D32" stroke-width="2" />
+          <rect x="167" y="287" width="80" height="8" rx="2" fill="#D6D3CD" stroke="#143D32" stroke-width="2" />
 
           <!-- Floor Line -->
           <line x1="20" y1="370" x2="540" y2="370" stroke="#143D32" stroke-width="2" />
@@ -118,108 +130,155 @@
     <div class="section-inner">
       <div class="section-heading-block">
         <h2>How it works</h2>
-        <p>Get your gym set up in minutes and run daily check-ins, streaks, and fee renewals without paper registers.</p>
+        <p>A straightforward daily workflow built for independent gym owners—from initial setup to attendance, streaks, and fee tracking.</p>
       </div>
 
-      <div class="steps-grid">
-        <div class="step-box">
-          <div class="step-num">1</div>
-          <h3>Create your gym account</h3>
-          <p>Sign up, set your gym name, timing, open days, weekly off-day, and Weekly, Monthly, and Yearly fee rates.</p>
-        </div>
-        <div class="step-box">
-          <div class="step-num">2</div>
-          <h3>Add members with roll numbers</h3>
-          <p>Assign permanent roll numbers so members tell their roll number at the desk and you mark them Present in one click.</p>
-        </div>
-        <div class="step-box">
-          <div class="step-num">3</div>
-          <h3>Track streaks, absentees &amp; fees</h3>
-          <p>View top streak medals, send WhatsApp reminders to 3+ day absentees or renewals ending tomorrow, and settle khata balances.</p>
-        </div>
-      </div>
+      <ol class="workflow-list">
+        <li class="workflow-row">
+          <div class="workflow-index" aria-hidden="true">01</div>
+          <div class="workflow-body">
+            <h3>Configure your gym profile and membership plans</h3>
+            <p>Set your gym name, operating hours, open days, designated off-days, and Weekly, Monthly, and Yearly pricing so attendance rules and renewals stay consistent.</p>
+          </div>
+        </li>
+
+        <li class="workflow-row">
+          <div class="workflow-index" aria-hidden="true">02</div>
+          <div class="workflow-body">
+            <h3>Assign permanent roll numbers and record check-ins</h3>
+            <p>Give every member a dedicated roll number for fast front-desk check-ins. Daily attendance resets cleanly at midnight while keeping roll slots stable over time.</p>
+          </div>
+        </li>
+
+        <li class="workflow-row">
+          <div class="workflow-index" aria-hidden="true">03</div>
+          <div class="workflow-body">
+            <h3>Monitor streaks, follow up on alerts, and manage fee balances</h3>
+            <p>Review streak rankings with off-day protection, send timely WhatsApp reminders to members absent for 3+ days or ending tomorrow, and track partial or full fee payments.</p>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <!-- BENEFITS SECTION -->
+  <!-- BENEFITS SECTION (5 INTERACTIVE EXPAND / COMPRESS PANELS) -->
   <section id="benefits" class="page-section">
     <div class="section-inner">
       <div class="section-heading-block">
         <h2>Benefits</h2>
-        <p>Built specifically for how real gyms operate every day.</p>
+        <p>Hover across any number on desktop to focus in, or tap a number on mobile to expand that single item.</p>
       </div>
 
-      <div class="benefits-grid">
-        <div class="benefit-box">
-          <span class="benefit-tag">PERMANENT ROLL NUMBERS</span>
-          <h3>Fixed member slots</h3>
-          <p>When Roll #1 leaves, Roll #2 stays Roll #2—and you can add a new member straight into Roll #1.</p>
-        </div>
-        <div class="benefit-box">
-          <span class="benefit-tag">STREAK PROTECTION</span>
-          <h3>Off-days never break streaks</h3>
-          <p>Weekly off-days, 14 August, Eid, or a day the gym is closed today protect every member's streak automatically.</p>
-        </div>
-        <div class="benefit-box">
-          <span class="benefit-tag">CARRY-OVER KHATA</span>
-          <h3>Full or partial fee tracking</h3>
-          <p>Previous pending balances add cleanly onto Weekly, Monthly, or Yearly upgrades, with full or partial payment recording.</p>
-        </div>
-        <div class="benefit-box">
-          <span class="benefit-tag">WHATSAPP FOLLOW-UPS</span>
-          <h3>3+ days absent &amp; ending tomorrow</h3>
-          <p>Spot members who haven't come for 3+ days or whose plan ends tomorrow and message them on WhatsApp in one tap.</p>
-        </div>
+      <div id="benefitsFlexStrip" class="benefits-flex-strip" role="list">
+        <button type="button" class="benefit-panel is-active" data-benefit="1" role="listitem" aria-expanded="true">
+          <span class="benefit-num">1</span>
+          <div class="benefit-content">
+            <h3>Unshifting Roll Numbers</h3>
+            <p>Member numbers stay locked in place when someone leaves, freeing the exact slot for the next joiner without renumbering the gym.</p>
+          </div>
+        </button>
+
+        <button type="button" class="benefit-panel" data-benefit="2" role="listitem" aria-expanded="false">
+          <span class="benefit-num">2</span>
+          <div class="benefit-content">
+            <h3>Off-Day Streak Protection</h3>
+            <p>Weekly rest days, closed-today toggles, and scheduled holidays safeguard member streaks automatically so genuine consistency is rewarded.</p>
+          </div>
+        </button>
+
+        <button type="button" class="benefit-panel" data-benefit="3" role="listitem" aria-expanded="false">
+          <span class="benefit-num">3</span>
+          <div class="benefit-content">
+            <h3>Flexible Khata &amp; Fee Settlement</h3>
+            <p>Accept partial payments toward overdue balances without altering plans, or settle full balances cleanly with transparent carry-over math.</p>
+          </div>
+        </button>
+
+        <button type="button" class="benefit-panel" data-benefit="4" role="listitem" aria-expanded="false">
+          <span class="benefit-num">4</span>
+          <div class="benefit-content">
+            <h3>Proactive Retention Alerts</h3>
+            <p>Catch members away for 3+ open days and renewals ending tomorrow early, with one-tap WhatsApp follow-ups ready to send.</p>
+          </div>
+        </button>
+
+        <button type="button" class="benefit-panel" data-benefit="5" role="listitem" aria-expanded="false">
+          <span class="benefit-num">5</span>
+          <div class="benefit-content">
+            <h3>30-Day Audit &amp; Auto-Cleanup</h3>
+            <p>Inspect a full 30-day check-in log per member while attendance entries older than 30 days clear out automatically in the background.</p>
+          </div>
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- FAQ SECTION -->
+  <!-- FAQ SECTION (5 HELPFUL FAQS, SINGLE-OPEN ANIMATED ACCORDION) -->
   <section id="faq" class="page-section tinted">
     <div class="section-inner">
       <div class="section-heading-block">
         <h2>Frequently asked questions</h2>
-        <p>Quick answers about how DemhaFit handles attendance, streaks, roll numbers, and fees.</p>
+        <p>Practical answers on roll numbers, streak protection, fee balances, plans, and 30-day attendance history.</p>
       </div>
 
       <div class="faq-list">
         <div class="faq-item open">
-          <button type="button" class="faq-question">
-            <span>What happens to roll numbers when a member is removed?</span>
-            <span>+</span>
+          <button type="button" class="faq-question" aria-expanded="true">
+            <span>What happens to roll numbers when a member leaves or is removed?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="faq-answer">
-            Other members keep their exact roll numbers so members never get confused, and the removed roll number opens up so you can assign it to a new member.
+            <div class="faq-answer-inner">
+              <p>Existing members keep their exact roll numbers so check-ins never get confusing, while the freed roll number becomes available for a new member—or you can assign any open roll number of your choice.</p>
+            </div>
           </div>
         </div>
 
         <div class="faq-item">
-          <button type="button" class="faq-question">
+          <button type="button" class="faq-question" aria-expanded="false">
             <span>How does streak protection work when the gym is closed?</span>
-            <span>+</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="faq-answer">
-            You can set a weekly off-day in Settings, click "Gym Closed Today" if you are sick or closed unexpectedly, or pick any specific date (such as 14 August or Eid) so streaks are not broken.
+            <div class="faq-answer-inner">
+              <p>Set your regular weekly off-day in Settings, use "Gym Closed Today" for an unexpected closure, or add specific closed dates (such as holidays or festivals). Closed days and off-days are skipped so active streaks stay protected.</p>
+            </div>
           </div>
         </div>
 
         <div class="faq-item">
-          <button type="button" class="faq-question">
-            <span>How does pending fee calculation work on plan renewal or upgrade?</span>
-            <span>+</span>
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>How does pending fee calculation work on renewals, upgrades, or partial payments?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="faq-answer">
-            In All Details, choosing Weekly, Monthly, or Yearly adds any previous pending balance to the selected plan price. You can record full payment to clear the khata or enter a partial amount to keep the remaining balance pending.
+            <div class="faq-answer-inner">
+              <p>When renewing or switching plans in All Details, any previous pending balance adds onto the selected plan fee. You can enter the exact amount received to record partial payment or clear the full balance in one click.</p>
+            </div>
           </div>
         </div>
 
         <div class="faq-item">
-          <button type="button" class="faq-question">
-            <span>Which plans are supported?</span>
-            <span>+</span>
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>Which membership plans are supported, and can I customize their prices?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="faq-answer">
-            DemhaFit supports three membership plans—Weekly, Monthly, and Yearly—with prices you can customize anytime in Settings.
+            <div class="faq-answer-inner">
+              <p>DemhaFit supports Weekly, Monthly, and Yearly plans along with your preferred currency symbol. You can update default plan fees anytime in Settings and adjust individual member amounts when adding or renewing a member.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>How does 30-day attendance history work, and are old records cleaned up automatically?</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>Opening a member's attendance view shows their day-by-day check-in record for the last 30 days with weekday labels. Attendance rows older than 30 days are automatically deleted from the database so storage stays clean without affecting member profiles or streaks.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -247,10 +306,14 @@
         </div>
 
         <div class="contact-card">
-          <form id="contactForm">
+                <form id="contactForm">
             <div class="form-group">
               <label for="contactName">Your Name</label>
               <input id="contactName" type="text" placeholder="Enter your name" required />
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email Address</label>
+              <input id="contactEmail" type="email" placeholder="you@example.com" required />
             </div>
             <div class="form-group">
               <label for="contactPhone">Phone / WhatsApp</label>
@@ -260,8 +323,9 @@
               <label for="contactMessage">Message</label>
               <textarea id="contactMessage" rows="3" placeholder="How can we help your gym?" required></textarea>
             </div>
-            <button type="submit" class="btn btn-primary">Send Message</button>
+            <button id="contactSubmitBtn" type="submit" class="btn btn-primary">Send Message</button>
           </form>
+
         </div>
       </div>
     </div>
