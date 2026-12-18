@@ -149,7 +149,6 @@
           </div>
 
           <div class="settings-grid">
-            <!-- Gym Info, Timings, Days & Pricing -->
             <div class="panel-card">
               <h3>Gym Profile &amp; Plan Pricing</h3>
               <form id="gymSettingsForm">
@@ -218,7 +217,6 @@
               </form>
             </div>
 
-            <!-- Gym Closed Today / Specific Date Off (Streak Protection) -->
             <div class="panel-card">
               <h3>Closed Days &amp; Streak Protection</h3>
               <p style="font-size:13.5px;">
@@ -331,20 +329,67 @@
 
   <!-- ALL DETAILS MODAL -->
   <div id="detailsModal" class="modal-backdrop" aria-hidden="true">
-    <div class="modal-box" style="max-width:720px;">
+    <div class="modal-box" style="max-width:740px;">
       <div class="modal-header">
         <div>
           <span id="detailRollBadge" class="roll-tag" style="margin-bottom:4px;">Roll #1</span>
           <h3 id="detailMemberName" style="margin:0;">Member Name</h3>
         </div>
-        <button id="closeDetailsModalBtn" class="btn btn-ghost btn-sm" type="button">✕</button>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button id="seeAttendanceBtn" class="btn btn-outline btn-sm" type="button">
+            See Attendance
+          </button>
+          <button id="closeDetailsModalBtn" class="btn btn-ghost btn-sm" type="button">✕</button>
+        </div>
       </div>
 
       <div id="detailSummaryGrid" class="detail-summary-grid"></div>
 
-      <!-- Plan Upgrade / Renewal & Khata Settlement -->
+      <!-- 1. Pay / Clear Existing Pending Fee (No Plan Change) -->
       <div class="plan-upgrade-box">
-        <h4 style="margin-bottom:10px;">Renew / Upgrade Plan &amp; Fee Khata</h4>
+        <h4 style="margin-bottom:6px;">Pay / Clear Existing Pending Fee (No Plan Change)</h4>
+        <p style="font-size:13px;margin-bottom:12px;">
+          Use this when a member pays part or all of their pending balance later (for example, paid 2000 today and pays 500 or 1000 tomorrow) without changing or extending their plan.
+        </p>
+        <div id="clearPendingStatusText" class="khata-math-box"></div>
+        <div class="form-grid-2" style="align-items:end;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="clearPendingAmountInput">Amount Paid to Clear Pending Fee</label>
+            <input id="clearPendingAmountInput" type="number" min="0" step="1" placeholder="e.g. 500 or 1000" />
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="fillFullPendingBtn" class="btn btn-forest btn-sm">
+              Fill Full Pending
+            </button>
+            <button type="button" id="applyClearPendingBtn" class="btn btn-primary btn-sm">
+              Apply Pending Payment
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Add Extra Pending Fee (Fine / Extra Charge, No Plan Change) -->
+      <div class="plan-upgrade-box">
+        <h4 style="margin-bottom:6px;">Add Extra Pending Fee (Fine / Extra Charge — No Plan Change)</h4>
+        <p style="font-size:13px;margin-bottom:12px;">
+          Add extra pending balance (such as a fine or extra charge) onto their existing pending fee while keeping their current plan and expiry date unchanged.
+        </p>
+        <div class="form-grid-2" style="align-items:end;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="addPendingOnlyInput">Extra Pending Amount to Add</label>
+            <input id="addPendingOnlyInput" type="number" min="0" step="1" placeholder="e.g. 500" />
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" id="addPendingOnlyBtn" class="btn btn-outline btn-sm">
+              Add Extra Pending Fee
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Renew or Upgrade Plan (Changes / Extends Plan) -->
+      <div class="plan-upgrade-box">
+        <h4 style="margin-bottom:10px;">Renew or Upgrade Plan (Weekly / Monthly / Yearly)</h4>
         <div class="plan-btn-group">
           <button type="button" class="btn btn-outline btn-sm plan-select-btn" data-plan="Weekly">Upgrade to Weekly</button>
           <button type="button" class="btn btn-outline btn-sm plan-select-btn" data-plan="Monthly">Upgrade to Monthly</button>
@@ -363,7 +408,7 @@
               Full Fee Received
             </button>
             <button type="button" id="applyKhataPaymentBtn" class="btn btn-primary btn-sm">
-              Save Payment
+              Save Plan Payment
             </button>
           </div>
         </div>
@@ -388,6 +433,28 @@
         </button>
         <button type="button" id="doneDetailsModalBtn" class="btn btn-ghost btn-sm">
           Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAST 30 DAYS ATTENDANCE POPUP -->
+  <div id="attendanceModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-box" style="max-width:640px;">
+      <div class="modal-header">
+        <div>
+          <span id="attModalRollBadge" class="roll-tag" style="margin-bottom:4px;">Roll #1</span>
+          <h3 id="attModalTitle" style="margin:0;">Last 30 Days Attendance</h3>
+        </div>
+        <button id="closeAttendanceModalBtn" class="btn btn-ghost btn-sm" type="button">✕</button>
+      </div>
+
+      <div id="attFridayBanner" class="khata-math-box" style="margin-bottom:14px;"></div>
+      <div id="attLast30List" style="display:flex;flex-direction:column;gap:8px;max-height:420px;overflow-y:auto;"></div>
+
+      <div style="margin-top:16px;display:flex;justify-content:flex-end;">
+        <button id="doneAttendanceModalBtn" class="btn btn-forest btn-sm" type="button">
+          Done
         </button>
       </div>
     </div>
