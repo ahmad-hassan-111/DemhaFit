@@ -15,6 +15,8 @@ let selectedDetailMemberId = null;
 let selectedUpgradePlan = "Monthly";
 let isLoadingSectionData = false;
 
+const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
 document.addEventListener("DOMContentLoaded", async () => {
   bindDashboardEvents();
   await initDashboard();
@@ -107,11 +109,24 @@ function renderGymHeaderInfo() {
   }
 }
 
+// Deletes ONLY attendance rows older than 30 days for this gym.
+// Never modifies members, streaks, plans, fees, or closed dates.
+async function pruneOldAttendanceRecords(todayStr) {
+  const cutoffDateStr = addDaysToDateStr(todayStr, -30);
+  await supabaseClient
+    .from("attendance")
+    .delete()
+    .eq("gym_id", currentGym.id)
+    .lt("checkin_date", cutoffDateStr);
+}
+
 async function refreshAllDashboardData() {
   isLoadingSectionData = true;
   renderCurrentSection();
 
   const todayStr = toLocalDateStr(new Date());
+
+  await pruneOldAttendanceRecords(todayStr);
 
   const [membersRes, attRes, holRes] = await Promise.all([
     supabaseClient
@@ -503,7 +518,7 @@ async function handleCreateMember(e) {
 }
 
 // =========================================================
-// ALL DETAILS MODAL (KHATA, UPGRADE, NOTE, REMOVE MEMBER)
+// ALL DETAILS MODAL (PAY PENDING, ADD PENDING, PLAN RENEWAL, ATTENDANCE)
 // =========================================================
 function openMemberDetails(memberId) {
   const member = membersData.find((m) => m.id === memberId);
@@ -558,6 +573,14 @@ function openMemberDetails(memberId) {
     </div>
   `;
 
+  document.getElementById("clearPendingStatusText").innerHTML =
+    pending > 0
+      ? `Current Pending Fee: <strong style="color:var(--danger);">${formatMoney(pending, currency)}</strong>`
+      : `Current Pending Fee: <strong style="color:var(--success);">Clear (0)</strong> — No pending fee to clear.`;
+
+  document.getElementById("clearPendingAmountInput").value = "";
+  document.getElementById("addPendingOnlyInput").value = "";
+
   const noteInput = document.getElementById("detailNoteTextarea");
   noteInput.value = member.note || "";
   updateNoteCounter();
@@ -569,6 +592,185 @@ function openMemberDetails(memberId) {
 function closeDetailsModal() {
   selectedDetailMemberId = null;
   document.getElementById("detailsModal").classList.remove("open");
+}
+
+function fillFullPendingAmount() {
+  const member = membersData.find((m) => m.id === selectedDetailMemberId);
+  if (!member) return;
+  const pending = Math.max(0, Number(member.pending_fee || 0));
+  document.getElementById("clearPendingAmountInput").value = pending;
+  if (pending > 0) {
+    showToast("Full pending amount filled. Click 'Apply Pending Payment' to clear it.");
+  }
+}
+
+async function handleApplyClearPending() {
+  const member = membersData.find((m) => m.id === selectedDetailMemberId);
+  if (!member) return;
+
+  const currentPending = Math.max(0, Number(member.pending_fee || 0));
+  const payAmount = Math.max(0, Number(document.getElementById("clearPendingAmountInput").value || 0));
+
+  if (payAmount <= 0) {
+    showToast("Enter the amount the member paid toward pending fee.", true);
+    return;
+  }
+
+  if (currentPending <= 0) {
+    showToast("This member already has zero pending fee.", true);
+    return;
+  }
+
+  setButtonLoading("applyClearPendingBtn", true, "Applying...");
+
+  const appliedAmount = Math.min(currentPending, payAmount);
+  const newPending = Math.max(0, currentPending - payAmount);
+  const updatedPaid = Math.max(0, Number(member.amount_paid || 0)) + appliedAmount;
+
+  const { error } = await supabaseClient
+    .from("members")
+    .update({
+      amount_paid: updatedPaid,
+      pending_fee: newPending
+    })
+    .eq("id", member.id);
+
+  if (error) {
+    setButtonLoading("applyClearPendingBtn", false);
+    showToast("Could not update pending fee.", true);
+    return;
+  }
+
+  const todayStr = toLocalDateStr(new Date());
+  await supabaseClient.from("fee_transactions").insert([{
+    gym_id: currentGym.id,
+    member_id: member.id,
+    plan_type: member.plan_type || "Monthly",
+    total_billed: currentPending,
+    amount_paid: appliedAmount,
+    remaining_pending: newPending,
+    paid_on: todayStr
+  }]);
+
+  setButtonLoading("applyClearPendingBtn", false);
+
+  const currency = currentGym.currency || "PKR";
+  showToast(
+    newPending > 0
+      ? `Recorded ${formatMoney(appliedAmount, currency)} — Remaining Pending: ${formatMoney(newPending, currency)}`
+      : `Cleared pending fee (${formatMoney(appliedAmount, currency)}) — Pending Fee is now Clear!`
+  );
+
+  await refreshAllDashboardData();
+  openMemberDetails(member.id);
+}
+
+async function handleAddPendingOnly() {
+  const member = membersData.find((m) => m.id === selectedDetailMemberId);
+  if (!member) return;
+
+  const extraAmount = Math.max(0, Number(document.getElementById("addPendingOnlyInput").value || 0));
+  if (extraAmount <= 0) {
+    showToast("Enter a positive amount to add to pending fee.", true);
+    return;
+  }
+
+  setButtonLoading("addPendingOnlyBtn", true, "Adding...");
+
+  const updatedPending = Math.max(0, Number(member.pending_fee || 0)) + extraAmount;
+  const { error } = await supabaseClient
+    .from("members")
+    .update({ pending_fee: updatedPending })
+    .eq("id", member.id);
+
+  setButtonLoading("addPendingOnlyBtn", false);
+
+  if (error) {
+    showToast("Could not add pending fee.", true);
+    return;
+  }
+
+  const currency = currentGym.currency || "PKR";
+  showToast(`Added ${formatMoney(extraAmount, currency)} to pending fee (Plan unchanged)`);
+  await refreshAllDashboardData();
+  openMemberDetails(member.id);
+}
+
+// =========================================================
+// LAST 30 DAYS ATTENDANCE POPUP (DAY-BY-DAY WITH WEEKDAYS)
+// =========================================================
+async function openAttendanceModal() {
+  const member = membersData.find((m) => m.id === selectedDetailMemberId);
+  if (!member) return;
+
+  setButtonLoading("seeAttendanceBtn", true, "Loading...");
+
+  const todayStr = toLocalDateStr(new Date());
+  const thirtyDaysAgoStr = addDaysToDateStr(todayStr, -29);
+
+  const { data, error } = await supabaseClient
+    .from("attendance")
+    .select("checkin_date")
+    .eq("gym_id", currentGym.id)
+    .eq("member_id", member.id)
+    .gte("checkin_date", thirtyDaysAgoStr)
+    .lte("checkin_date", todayStr);
+
+  setButtonLoading("seeAttendanceBtn", false);
+
+  if (error) {
+    showToast("Could not load attendance history.", true);
+    return;
+  }
+
+  const presentDatesSet = new Set((data || []).map((r) => String(r.checkin_date).slice(0, 10)));
+
+  document.getElementById("attModalRollBadge").textContent = `Roll #${member.roll_number}`;
+  document.getElementById("attModalTitle").textContent = `${member.full_name} — Last 30 Days Attendance`;
+
+  const rows = [];
+  let presentCount = 0;
+
+  for (let offset = 0; offset < 30; offset++) {
+    const dateStr = addDaysToDateStr(todayStr, -offset);
+    const dayIdx = getDayOfWeekFromStr(dateStr);
+    const dayName = DAY_NAMES[dayIdx];
+    const isFriday = dayIdx === 5;
+    const isPresent = presentDatesSet.has(dateStr);
+    const isClosed = isGymClosedOnDate(dateStr, currentGym, holidaySet);
+
+    if (isPresent) presentCount++;
+
+    let badgeHtml = `<span class="badge badge-danger">Not Came</span>`;
+    if (isPresent) {
+      badgeHtml = `<span class="badge badge-success">Came ✓</span>`;
+    } else if (isClosed) {
+      badgeHtml = `<span class="badge">Closed / Off-Day</span>`;
+    }
+
+    rows.push(`
+      <div class="alert-row" style="padding:10px 14px;">
+        <div>
+          <strong>${escapeHtml(dateStr)}</strong>
+          <span class="badge" style="margin-left:8px;${isFriday ? "border-color:var(--accent);color:var(--accent);" : ""}">
+            ${escapeHtml(dayName)}
+          </span>
+        </div>
+        ${badgeHtml}
+      </div>
+    `);
+  }
+
+  document.getElementById("attFridayBanner").innerHTML = `
+    <div><strong>Present Days (Last 30 Days):</strong> ${presentCount} / 30 days</div>
+  `;
+
+  document.getElementById("attLast30List").innerHTML = rows.join("");
+  document.getElementById("attendanceModal").classList.add("open");
+}
+
+function closeAttendanceModal() {
+  document.getElementById("attendanceModal").classList.remove("open");
 }
 
 function selectUpgradePlan(planName) {
@@ -600,7 +802,7 @@ function setFullFeeReceived() {
   if (!member) return;
   const calc = calculateRenewalKhata(member, selectedUpgradePlan, currentGym, 0);
   document.getElementById("khataPaidAmountInput").value = calc.totalPayable;
-  showToast("Full fee amount filled. Click 'Save Payment' to clear khata.");
+  showToast("Full fee amount filled. Click 'Save Plan Payment' to clear khata.");
 }
 
 async function handleSaveKhataPayment() {
@@ -1093,6 +1295,10 @@ function bindDashboardEvents() {
   document.getElementById("newMemberPaidNow").addEventListener("input", updateNewMemberPendingPreview);
   document.getElementById("addMemberForm").addEventListener("submit", handleCreateMember);
 
+  document.getElementById("seeAttendanceBtn").addEventListener("click", openAttendanceModal);
+  document.getElementById("closeAttendanceModalBtn").addEventListener("click", closeAttendanceModal);
+  document.getElementById("doneAttendanceModalBtn").addEventListener("click", closeAttendanceModal);
+
   document.getElementById("closeDetailsModalBtn").addEventListener("click", closeDetailsModal);
   document.getElementById("doneDetailsModalBtn").addEventListener("click", closeDetailsModal);
 
@@ -1100,8 +1306,11 @@ function bindDashboardEvents() {
     btn.addEventListener("click", () => selectUpgradePlan(btn.dataset.plan));
   });
 
+  document.getElementById("fillFullPendingBtn").addEventListener("click", fillFullPendingAmount);
+  document.getElementById("applyClearPendingBtn").addEventListener("click", handleApplyClearPending);
   document.getElementById("fullFeeReceivedBtn").addEventListener("click", setFullFeeReceived);
   document.getElementById("applyKhataPaymentBtn").addEventListener("click", handleSaveKhataPayment);
+  document.getElementById("addPendingOnlyBtn").addEventListener("click", handleAddPendingOnly);
   document.getElementById("detailNoteTextarea").addEventListener("input", updateNoteCounter);
   document.getElementById("saveMemberNoteBtn").addEventListener("click", handleSaveMemberNote);
   document.getElementById("removeMemberBtn").addEventListener("click", handleRemoveMember);
