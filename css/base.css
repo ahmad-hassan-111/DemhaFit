@@ -270,3 +270,34 @@ textarea {
   background-color: var(--danger);
   border-color: var(--danger);
 }
+.demhafit-auto-logo {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 9999;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: var(--bg-surface, #FFFFFF);
+  border: 1px solid var(--border-strong, #143D32);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.site-brand,
+.admin-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.demhafit-nav-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: cover;
+  display: inline-block;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
