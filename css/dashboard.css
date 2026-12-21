@@ -494,3 +494,27 @@
     grid-template-columns: 1fr;
   }
 }
+.gym-lock-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(20, 61, 50, 0.92);
+  z-index: 100000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.gym-lock-overlay.active {
+  display: flex;
+}
+
+.gym-lock-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--bg-surface);
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  padding: 24px;
+  text-align: center;
+}
