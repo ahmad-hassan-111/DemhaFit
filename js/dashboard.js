@@ -54,6 +54,25 @@ function renderSectionLoadingState(containerId, message = "Loading...") {
   `;
 }
 
+async function enforceGymActiveStatus() {
+  if (!supabaseClient || !currentGym) return false;
+
+  const { data, error } = await supabaseClient.rpc("get_my_gym_access_status");
+  if (!error && Array.isArray(data) && data.length > 0 && data[0].is_active === false) {
+    const modal = document.getElementById("gymInactiveLockModal");
+    const msgEl = document.getElementById("gymLockMessage");
+    if (msgEl && data[0].billing_note) {
+      msgEl.textContent = `Your gym account is inactive: ${data[0].billing_note}`;
+    }
+    if (modal) {
+      modal.classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+    return true;
+  }
+  return false;
+}
+
 async function initDashboard() {
   if (!supabaseClient) {
     showToast("Supabase is not configured in js/config.js.", true);
@@ -87,6 +106,10 @@ async function initDashboard() {
 
   currentGym = gym;
   renderGymHeaderInfo();
+
+  const isLocked = await enforceGymActiveStatus();
+  if (isLocked) return;
+
   populateSettingsForm();
   await refreshAllDashboardData();
 }
@@ -1328,13 +1351,16 @@ function bindDashboardEvents() {
     await markDateAsClosed(todayStr, "Gym Closed Today", e.currentTarget);
   });
 
-  document.getElementById("logoutBtn").addEventListener("click", async (e) => {
+  const handleLogoutAction = async (e) => {
     setButtonLoading(e.currentTarget, true, "Logging out...");
     if (supabaseClient) {
       await supabaseClient.auth.signOut();
     }
     window.location.href = "login.html";
-  });
+  };
+
+  document.getElementById("logoutBtn").addEventListener("click", handleLogoutAction);
+  document.getElementById("lockedLogoutBtn")?.addEventListener("click", handleLogoutAction);
 
   let lastKnownDate = toLocalDateStr(new Date());
   setInterval(() => {
