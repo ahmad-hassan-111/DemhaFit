@@ -180,6 +180,7 @@ function bindAuthEvents() {
     const payload = {
       owner_id: sessionData.session.user.id,
       gym_name: document.getElementById("setupGymName").value.trim(),
+      owner_phone: document.getElementById("setupOwnerPhone").value.trim(),
       location: document.getElementById("setupLocation").value.trim(),
       timing: document.getElementById("setupTiming").value.trim() || "6:00 AM - 11:00 PM",
       open_days: document.getElementById("setupOpenDays").value.trim() || "Mon - Sat",
