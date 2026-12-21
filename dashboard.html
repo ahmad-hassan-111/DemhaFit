@@ -460,8 +460,23 @@
     </div>
   </div>
 
+  <!-- BLOCKING INACTIVE GYM POPUP -->
+  <div id="gymInactiveLockModal" class="gym-lock-overlay" role="dialog" aria-modal="true">
+    <div class="gym-lock-card">
+      <h2 style="margin:0 0 8px;color:var(--primary);">Gym Dashboard Paused</h2>
+      <p id="gymLockMessage" style="margin:0 0 18px;font-size:14.5px;line-height:1.5;">
+        Your gym account is currently inactive. Please contact DemhaFit admin to reactivate your dashboard.
+      </p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <a href="index.html#contact" class="btn btn-outline btn-sm">Contact Admin</a>
+        <button id="lockedLogoutBtn" type="button" class="btn btn-primary btn-sm">Log Out</button>
+      </div>
+    </div>
+  </div>
+
   <script src="js/config.js"></script>
   <script src="js/streaks.js"></script>
   <script src="js/dashboard.js"></script>
+  <script src="js/logo-loader.js"></script>
 </body>
 </html>
