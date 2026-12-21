@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DemhaFit Admin — Contact Messages</title>
+  <title>DemhaFit Admin — Gyms & Messages</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#143D32" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -42,7 +46,7 @@
     }
 
     .admin-inbox-pill {
-      margin-left: 8px;
+      margin-left: 10px;
       background-color: rgba(255, 255, 255, 0.14);
       color: #FFFFFF;
       border-color: rgba(255, 255, 255, 0.28);
@@ -63,7 +67,7 @@
     .admin-wrap {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 32px 20px 64px;
+      padding: 28px 20px 64px;
     }
 
     .admin-login-box {
@@ -81,7 +85,276 @@
       justify-content: space-between;
       gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .admin-tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: 2px solid transparent;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+
+    .admin-tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--accent);
+    }
+
+    .top-counter-banner {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .gyms-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .gym-box-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .gym-box-card.inactive-gym {
+      opacity: 0.72;
+    }
+
+    .gym-box-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .gym-box-title {
+      margin: 0;
+      font-size: 18px;
+      color: var(--primary);
+    }
+
+    .gym-box-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .status-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .status-pill.cleared {
+      background-color: #E8F3EE;
+      color: var(--primary);
+      border-color: #B7D8C8;
+    }
+
+    .status-pill.pending {
+      background-color: #FFF3EC;
+      color: var(--accent);
+      border-color: #F7C6AA;
+    }
+
+    .status-pill.inactive {
+      background-color: #F1F1F1;
+      color: #666666;
+      border-color: #CCCCCC;
+    }
+
+    .gym-counts-line {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .gym-count-box {
+      background-color: var(--bg-base, #FAF9F6);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+
+    .gym-count-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .gym-count-val {
+      font-family: var(--font-headline);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    .gym-fee-preview {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .gym-fee-preview strong {
+      color: var(--text-main);
+    }
+
+    /* Popup Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .modal-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal-stat-pill {
+      background-color: var(--bg-base, #FAF9F6);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+
+    .modal-stat-pill .label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .modal-stat-pill .val {
+      font-family: var(--font-headline);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    .modal-field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .modal-field input,
+    .modal-field select,
+    .modal-field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 14px;
+    }
+
+    .extra-fee-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .modal-calc-summary {
+      background-color: var(--bg-base, #FAF9F6);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin: 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+    }
+
+    .modal-calc-line {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .modal-actions-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      margin-top: 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
     }
 
     .messages-list {
@@ -132,6 +405,12 @@
       gap: 8px;
       flex-wrap: wrap;
     }
+
+    @media (max-width: 560px) {
+      .modal-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
@@ -139,15 +418,11 @@
     <div class="admin-topbar-inner">
       <div class="flex items-center">
         <a href="index.html" class="admin-brand">Demha<span>Fit</span></a>
-        <span class="badge admin-inbox-pill">Admin Inbox</span>
+        <span class="badge admin-inbox-pill">Admin Panel</span>
       </div>
       <div id="adminHeaderActions" class="flex items-center gap-8" style="display:none;">
-        <button id="refreshMessagesBtn" type="button" class="btn btn-sm admin-refresh-btn">
-          Refresh
-        </button>
-        <button id="adminLogoutBtn" type="button" class="btn btn-primary btn-sm">
-          Logout
-        </button>
+        <button id="refreshAllBtn" type="button" class="btn btn-sm admin-refresh-btn">Refresh</button>
+        <button id="adminLogoutBtn" type="button" class="btn btn-primary btn-sm">Logout</button>
       </div>
     </div>
   </header>
@@ -156,7 +431,7 @@
     <!-- Login Gate -->
     <div id="adminAuthCard" class="admin-login-box">
       <h2 style="margin-bottom:6px;">Admin Sign In</h2>
-      <p style="font-size:14px;margin-bottom:18px;">Sign in with your Supabase account to read contact messages.</p>
+      <p style="font-size:14px;margin-bottom:18px;">Sign in with your admin Supabase account.</p>
 
       <form id="adminLoginForm">
         <div style="margin-bottom:14px;">
@@ -173,21 +448,146 @@
       </form>
     </div>
 
-    <!-- Inbox View -->
+    <!-- Admin Dashboard -->
     <div id="adminInboxView" style="display:none;">
       <div class="admin-header-row">
         <div>
-          <h2 style="margin-bottom:4px;">Contact Messages</h2>
+          <h2 style="margin-bottom:4px;">DemhaFit Admin</h2>
           <p id="adminSessionInfo" style="margin:0;font-size:13.5px;"></p>
         </div>
-        <span id="messageCountBadge" class="badge">0 Total • 0 Unread</span>
+        <span id="messageCountBadge" class="badge">0 Messages</span>
       </div>
 
-      <div id="messagesContainer" class="messages-list"></div>
+      <div class="admin-tabs">
+        <button id="tabGymsBtn" type="button" class="admin-tab-btn active">Gyms</button>
+        <button id="tabMessagesBtn" type="button" class="admin-tab-btn">Contact Messages</button>
+      </div>
+
+      <!-- Gyms Section -->
+      <section id="gymsSection">
+        <div class="top-counter-banner">
+          <div>
+            <span class="text-muted" style="font-size:12px;font-weight:700;">TOTAL GYMS</span>
+            <div id="totalGymsCount" style="font-family:var(--font-headline);font-size:26px;font-weight:800;color:var(--primary);">0</div>
+          </div>
+          <div style="text-align:right;">
+            <span class="text-muted" style="font-size:12px;font-weight:700;">TOTAL BILLING-DAY ACTIVE</span>
+            <div id="totalBillableActive" style="font-family:var(--font-headline);font-size:20px;font-weight:800;color:var(--accent);">0 Active</div>
+          </div>
+        </div>
+
+        <div id="gymsContainer" class="gyms-cards-grid"></div>
+      </section>
+
+      <!-- Contact Messages Section -->
+      <section id="messagesSection" style="display:none;">
+        <div id="messagesContainer" class="messages-list"></div>
+      </section>
     </div>
   </main>
 
+  <!-- GYM DETAILS & BILLING POPUP MODAL -->
+  <div id="gymModalOverlay" class="modal-overlay" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalGymName" style="margin:0;color:var(--primary);">Gym Name</h3>
+          <div id="modalGymMeta" style="font-size:13px;color:var(--text-muted);margin-top:3px;"></div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeGymModal()">Close</button>
+      </div>
+
+      <div class="modal-grid-2">
+        <div class="modal-stat-pill">
+          <div id="modalBillingDateLabel" class="label">Active on Billing Day</div>
+          <div id="modalBillingDayActive" class="val">0</div>
+        </div>
+        <div class="modal-stat-pill">
+          <div class="label">Current Active (Today)</div>
+          <div id="modalCurrentActive" class="val">0</div>
+        </div>
+      </div>
+
+      <div class="modal-grid-2">
+        <div class="modal-field">
+          <label for="modalBillingDay">Billing Day of Month (1–28)</label>
+          <input id="modalBillingDay" type="number" min="1" max="28" step="1" onchange="recalcModalSummary()" />
+        </div>
+        <div class="modal-field">
+          <label for="modalGymStatus">Gym Access Status</label>
+          <select id="modalGymStatus">
+            <option value="true">Active (Can Use Dashboard)</option>
+            <option value="false">Inactive (Blocked on Dashboard)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-grid-2">
+        <div class="modal-field">
+          <label for="modalRateInput">Custom Fee / Active (PKR)</label>
+          <input id="modalRateInput" type="number" min="0" step="1" oninput="recalcModalSummary()" />
+        </div>
+        <div class="modal-field">
+          <label for="modalPaidInput">Amount Paid (PKR)</label>
+          <input id="modalPaidInput" type="number" min="0" step="1" oninput="recalcModalSummary()" />
+        </div>
+      </div>
+
+      <div class="modal-grid-2">
+        <div class="modal-field">
+          <label for="modalExtraAddInput">Add Extra Fee to Pending (PKR)</label>
+          <div class="extra-fee-bar" style="margin-bottom:0;">
+            <input id="modalExtraAddInput" type="number" min="0" step="1" placeholder="e.g. 500" style="flex:1;padding:8px 10px;" />
+            <button type="button" class="btn btn-outline btn-sm" onclick="addExtraPendingFee()">+ Add</button>
+          </div>
+        </div>
+
+        <div class="modal-field">
+          <label for="modalMinusPendingInput">Minus From Pending (Later Payment)</label>
+          <div class="extra-fee-bar" style="margin-bottom:0;">
+            <input id="modalMinusPendingInput" type="number" min="0" step="1" placeholder="e.g. 1000" style="flex:1;padding:8px 10px;" />
+            <button type="button" class="btn btn-outline btn-sm" onclick="minusPendingFee()">- Minus</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-calc-summary">
+        <div class="modal-calc-line">
+          <span>Base Bill (Billing-Day Active × Rate):</span>
+          <strong id="modalBaseBill">PKR 0</strong>
+        </div>
+        <div class="modal-calc-line">
+          <span>Extra Pending Added:</span>
+          <strong id="modalExtraPending">PKR 0</strong>
+        </div>
+        <div class="modal-calc-line">
+          <span>Total Due:</span>
+          <strong id="modalTotalDue">PKR 0</strong>
+        </div>
+        <div class="modal-calc-line">
+          <span>Amount Paid:</span>
+          <strong id="modalPaidDisplay">PKR 0</strong>
+        </div>
+        <div class="modal-calc-line" style="border-top:1px solid var(--border);padding-top:6px;font-size:15px;">
+          <span>Remaining Pending:</span>
+          <strong id="modalPendingDisplay" style="color:var(--accent);">PKR 0</strong>
+        </div>
+      </div>
+
+      <div class="modal-field">
+        <label for="modalNoteInput">Billing / Lock Note</label>
+        <input id="modalNoteInput" type="text" placeholder="Optional note (e.g., paid via JazzCash or pending monthly fee)" />
+      </div>
+
+      <div class="modal-actions-row">
+        <button type="button" class="btn btn-outline btn-sm" onclick="clearModalPending()">Clear Pending Fee</button>
+        <button id="modalSaveBtn" type="button" class="btn btn-primary btn-sm" onclick="saveGymModal()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
   <script src="js/config.js"></script>
   <script src="js/admin.js"></script>
+  <script src="js/logo-loader.js"></script>
 </body>
 </html>
