@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DemhaFit — Gym Pricing &amp; Member Brackets</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#143D32" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/base.css" />
+  <style>
+    .home-topbar {
+      background-color: #143D32;
+      border-bottom: 1px solid #0E2C24;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .home-topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .home-brand {
+      font-family: var(--font-headline);
+      font-size: 22px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .home-brand span {
+      color: var(--accent);
+    }
+
+    .home-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .home-nav a {
+      color: #E8EFEA;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .home-nav a:hover,
+    .home-nav a.active {
+      color: #FFFFFF;
+    }
+
+    .home-nav .btn-primary {
+      color: #FFFFFF;
+    }
+
+    .page-header {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 44px 20px;
+    }
+
+    .page-header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .page-section {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 44px 20px 64px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .tier-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .tier-price {
+      font-family: var(--font-headline);
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 10px 0 6px;
+    }
+
+    .tier-price span {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .tier-features {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    .tier-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin: 0;
+    }
+
+    .rules-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .rules-list {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    .demha-footer {
+      background-color: #143D32;
+      color: #E8EFEA;
+      border-top: 1px solid #0E2C24;
+      padding: 28px 20px;
+      margin-top: 40px;
+    }
+
+    .demha-footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .demha-footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .demha-footer-logo {
+      font-family: var(--font-headline);
+      font-size: 20px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+    }
+
+    .demha-footer-logo span {
+      color: var(--accent);
+    }
+
+    .demha-footer-copy {
+      font-size: 13px;
+      color: rgba(232, 239, 234, 0.8);
+    }
+
+    .demha-footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .demha-footer-links a {
+      color: #E8EFEA;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .demha-footer-links a:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header class="home-topbar">
+    <div class="home-topbar-inner">
+      <a href="index.html" class="home-brand">Demha<span>Fit</span></a>
+      <nav class="home-nav">
+        <a href="index.html">Home</a>
+        <a href="index.html#how-it-works">How it works</a>
+        <a href="index.html#benefits">Benefits</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="pricing.html" class="active">Pricing</a>
+        <a href="login.html" class="btn btn-primary btn-sm">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="page-header-inner">
+      <span class="badge">Automatic Member-Count Rates</span>
+      <h1 style="margin-top:10px;margin-bottom:8px;">How Monthly Gym Rates Apply</h1>
+      <p style="margin:0;max-width:720px;">
+        Every gym gets the exact same features—including the free tier. Monthly rates are determined by total gym size rather than separate feature plans.
+      </p>
+    </div>
+  </section>
+
+  <main class="page-section">
+    <div class="pricing-grid">
+      <div class="tier-card">
+        <div>
+          <span class="badge badge-success">0 – 300 Total Members</span>
+          <h2 style="margin-top:10px;margin-bottom:0;">0 – 300 Members</h2>
+          <div class="tier-price">PKR 0 <span>/ month</span></div>
+          <p style="font-size:14px;margin:0;">Includes every DemhaFit feature at no monthly charge.</p>
+          <ul class="tier-features">
+            <li>• Permanent roll numbers &amp; member profiles</li>
+            <li>• Daily attendance &amp; streak leaderboard with off-day protection</li>
+            <li>• Flexible fee khata, partial payments &amp; pending tracking</li>
+            <li>• 3+ day absence &amp; ending-tomorrow WhatsApp reminders</li>
+            <li>• 30-day attendance log &amp; closed-date management</li>
+          </ul>
+        </div>
+        <p class="tier-note">Applies automatically when a gym has 300 or fewer total members.</p>
+      </div>
+
+      <div class="tier-card">
+        <div>
+          <span class="badge">301 – 800 Total Members</span>
+          <h2 style="margin-top:10px;margin-bottom:0;">301 – 800 Members</h2>
+          <div class="tier-price">PKR 1,499 <span>/ month</span></div>
+          <p style="font-size:14px;margin:0;">Same complete feature set as the free tier for 301 to 800 members.</p>
+          <ul class="tier-features">
+            <li>• Permanent roll numbers &amp; member profiles</li>
+            <li>• Daily attendance &amp; streak leaderboard with off-day protection</li>
+            <li>• Flexible fee khata, partial payments &amp; pending tracking</li>
+            <li>• 3+ day absence &amp; ending-tomorrow WhatsApp reminders</li>
+            <li>• 30-day attendance log &amp; closed-date management</li>
+          </ul>
+        </div>
+        <p class="tier-note">Applies automatically when a gym has between 301 and 800 total members.</p>
+      </div>
+
+      <div class="tier-card">
+        <div>
+          <span class="badge badge-danger">800+ Total Members</span>
+          <h2 style="margin-top:10px;margin-bottom:0;">800+ Members</h2>
+          <div class="tier-price">PKR 2,499 <span>/ month</span></div>
+          <p style="font-size:14px;margin:0;">Same complete feature set as the free tier for over 800 members.</p>
+          <ul class="tier-features">
+            <li>• Permanent roll numbers &amp; member profiles</li>
+            <li>• Daily attendance &amp; streak leaderboard with off-day protection</li>
+            <li>• Flexible fee khata, partial payments &amp; pending tracking</li>
+            <li>• 3+ day absence &amp; ending-tomorrow WhatsApp reminders</li>
+            <li>• 30-day attendance log &amp; closed-date management</li>
+          </ul>
+        </div>
+        <p class="tier-note">Applies automatically when a gym has more than 800 total members.</p>
+      </div>
+    </div>
+
+    <div class="rules-box">
+      <h3 style="margin:0;">Key Billing Rules</h3>
+      <ul class="rules-list">
+        <li><strong>Same features in every bracket:</strong> Nothing is locked behind a paid tier—gyms with 300 or fewer members have access to all features.</li>
+        <li><strong>All members count:</strong> Both active and inactive members in the gym count toward the 0–300, 301–800, or 801+ member total.</li>
+        <li><strong>Pending balances:</strong> Any unpaid balance from a prior cycle can be carried forward until cleared.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="demha-footer">
+    <div class="demha-footer-inner">
+      <div class="demha-footer-brand">
+        <a href="index.html" class="demha-footer-logo">Demha<span>Fit</span></a>
+        <div class="demha-footer-copy">Gym attendance, streaks, and member fee management.</div>
+      </div>
+
+      <nav class="demha-footer-links" aria-label="Footer Navigation">
+        <a href="index.html">Home</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Terms of Service</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/logo-loader.js"></script>
+</body>
+</html>

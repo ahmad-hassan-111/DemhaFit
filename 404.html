@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DemhaFit — Page Not Found (404)</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#143D32" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/base.css" />
+  <style>
+    .home-topbar {
+      background-color: #143D32;
+      border-bottom: 1px solid #0E2C24;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .home-topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .home-brand {
+      font-family: var(--font-headline);
+      font-size: 22px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .home-brand span {
+      color: var(--accent);
+    }
+
+    .home-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .home-nav a {
+      color: #E8EFEA;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .home-nav a:hover,
+    .home-nav a.active {
+      color: #FFFFFF;
+    }
+
+    .home-nav .btn-primary {
+      color: #FFFFFF;
+    }
+
+    .not-found-wrap {
+      max-width: 620px;
+      margin: 48px auto;
+      padding: 0 20px 64px;
+    }
+
+    .not-found-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 32px 26px;
+      text-align: center;
+    }
+
+    .error-code {
+      font-family: var(--font-headline);
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .not-found-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+  </style>
+</head>
+<body>
+  <header class="home-topbar">
+    <div class="home-topbar-inner">
+      <a href="index.html" class="home-brand">Demha<span>Fit</span></a>
+      <nav class="home-nav">
+        <a href="index.html">Home</a>
+        <a href="index.html#how-it-works">How it works</a>
+        <a href="index.html#benefits">Benefits</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="login.html" class="btn btn-primary btn-sm">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="not-found-wrap">
+    <div class="not-found-card">
+      <div class="error-code">404</div>
+      <h1 style="margin-bottom:8px;">Page Not Found</h1>
+      <p style="margin:0;">
+        The link you opened does not exist or may have been moved.
+      </p>
+      <div class="not-found-actions">
+        <a href="index.html" class="btn btn-primary">Go to Home</a>
+        <a href="dashboard.html" class="btn btn-outline">Go to Dashboard</a>
+        <a href="pricing.html" class="btn btn-ghost">View Pricing</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/logo-loader.js"></script>
+</body>
+</html>

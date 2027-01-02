@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DemhaFit — Privacy Policy</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="apple-touch-icon" href="images/logo.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#143D32" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/base.css" />
+  <style>
+    .home-topbar {
+      background-color: #143D32;
+      border-bottom: 1px solid #0E2C24;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .home-topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .home-brand {
+      font-family: var(--font-headline);
+      font-size: 22px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .home-brand span {
+      color: var(--accent);
+    }
+
+    .home-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .home-nav a {
+      color: #E8EFEA;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .home-nav a:hover,
+    .home-nav a.active {
+      color: #FFFFFF;
+    }
+
+    .home-nav .btn-primary {
+      color: #FFFFFF;
+    }
+
+    .doc-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    .doc-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 28px;
+    }
+
+    .doc-card h2 {
+      margin-top: 24px;
+      margin-bottom: 8px;
+      font-size: 20px;
+      color: var(--primary);
+    }
+
+    .doc-card h2:first-of-type {
+      margin-top: 12px;
+    }
+
+    .doc-card p,
+    .doc-card li {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    .doc-card ul {
+      padding-left: 20px;
+      margin: 8px 0 0;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      padding: 24px 20px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .site-footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="home-topbar">
+    <div class="home-topbar-inner">
+      <a href="index.html" class="home-brand">Demha<span>Fit</span></a>
+      <nav class="home-nav">
+        <a href="index.html">Home</a>
+        <a href="index.html#how-it-works">How it works</a>
+        <a href="index.html#benefits">Benefits</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="login.html" class="btn btn-primary btn-sm">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-wrap">
+    <div class="doc-card">
+      <span class="badge">Legal &amp; Data</span>
+      <h1 style="margin-top:10px;margin-bottom:4px;">Privacy Policy</h1>
+      <p style="font-size:13.5px;">Last updated: December 27, 2026</p>
+
+      <h2>1. Information We Collect</h2>
+      <p>
+        DemhaFit stores account and operational data needed to run gym management workspaces, including:
+      </p>
+      <ul>
+        <li>Gym owner account details (such as sign-in email) and gym profile information (gym name, location, timing, open days, and plan fees).</li>
+        <li>Gym member records entered by gym operators, such as roll number, name, age, WhatsApp/phone number, membership plan dates, fee/pending amounts, streaks, and notes.</li>
+        <li>Daily attendance check-ins, gym closed/holiday dates, fee transaction records, and messages sent through the contact form.</li>
+      </ul>
+
+      <h2>2. How We Use Information</h2>
+      <p>
+        We use this data to authenticate gym accounts, calculate membership validity and streaks, track member fee balances, manage gym tier billing, and respond to support or contact inquiries.
+      </p>
+
+      <h2>3. Attendance &amp; Closed-Day Retention</h2>
+      <p>
+        Daily attendance check-in rows and closed-date entries older than 30 days may be automatically pruned from the workspace to keep daily operations fast, while core member profiles and streak counts remain available as configured.
+      </p>
+
+      <h2>4. Data Security &amp; Responsibility</h2>
+      <p>
+        Authentication and database storage are managed through Supabase. Gym operators are responsible for having appropriate permission from their members before entering personal contact details or notes.
+      </p>
+
+      <h2>5. Contact &amp; Requests</h2>
+      <p style="margin-bottom:0;">
+        For questions about your gym data or account removal requests, reach out through the contact form on the <a href="index.html#contact">Home page</a>.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>DemhaFit Gym Management</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/logo-loader.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+/* =========================================================
+   DEMHAFIT LOGIN & GYM ONBOARDING STYLES (FLAT, ZERO-SHADOW)
+   ========================================================= */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-canvas);
+}
+
+.auth-topbar {
+  background-color: var(--primary);
+  border-bottom: 1px solid var(--primary-hover);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.auth-brand {
+  font-family: var(--font-headline);
+  font-size: 22px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.auth-brand span {
+  color: var(--accent);
+}
+
+.auth-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 18px;
+}
+
+.auth-box {
+  width: 100%;
+  max-width: 480px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 26px;
+}
+
+.auth-box.wide {
+  max-width: 600px;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 4px;
+  background-color: var(--bg-tint);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.auth-tab-btn {
+  padding: 9px 12px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-button);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-tab-btn.active {
+  background-color: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+
+.auth-form-group {
+  margin-bottom: 14px;
+}
+
+.auth-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.auth-alert {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-tint);
+  font-size: 13px;
+  color: var(--text-main);
+  margin-bottom: 14px;
+  display: none;
+}
+
+.auth-alert.show {
+  display: block;
+}
+
+.auth-alert.error {
+  background-color: var(--danger-soft);
+  border-color: #FCA5A5;
+  color: var(--danger);
+}
+
+.auth-alert.success {
+  background-color: var(--success-soft);
+  border-color: #86EFAC;
+  color: var(--success);
+}
+
+@media (max-width: 600px) {
+  .auth-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
